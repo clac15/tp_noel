@@ -7,14 +7,38 @@
 </head>
 <body>
     <h1>Noël solidaire – Tableau de bord</h1>
-    <p>Souhaits : <span id="total-souhaits"></span></p>
-    <p>Jouets collectés : <span id="quantite-collectee"></span></p>
-
+    <p>Jouets collectés : <span id="quantite-collectee"></span> / <span id="total-souhaits"></span> souhaits</p>
     <h2>Produits les plus demandés</h2>
     <ul id="liste-produits"></ul>
 
     <h2>Catégories les plus demandées</h2>
     <ul id="liste-categories"></ul>
+
+    <h2>Proposer un don de jouet</h2>
+        <form id="formulaire-don">
+        <label>Donneur <input type="text" name="donneur" required></label>
+        <label>Produit <input type="text" name="produit" required></label>
+        <label>Catégorie <select name="categorie" id="select-categorie" required></select></label>
+        <label>Quantité <input type="number" name="quantite" min="1" step="1" value="1" required></label>
+        <button type="submit">Enregistrer le don</button>
+    </form>
+    <p id="message"></p>
+
+    <h2>Dons reçus</h2>
+<label>Filtrer par catégorie
+    <select id="filtre-categorie">
+        <option value="">Toutes les catégories</option>
+    </select>
+</label>
+<table>
+    <thead>
+        <tr>
+            <th>Donneur</th><th>Produit</th><th>Catégorie</th>
+            <th>Quantité</th><th>Reçu le</th>
+        </tr>
+    </thead>
+    <tbody id="liste-dons"></tbody>
+</table>
 
     <script src="script.js"></script>
 </body>
