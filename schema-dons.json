@@ -1,0 +1,23 @@
+{
+  "$jsonSchema": {
+    "bsonType": "object",
+    "required": ["donneur", "produit", "categorie", "quantite", "dateReception"],
+    "properties": {
+      "donneur": {
+        "bsonType": "string"
+      },
+      "produit": {
+        "bsonType": "string"
+      },
+      "categorie": {
+        "bsonType": "string"
+      },
+      "quantite": {
+        "bsonType": "int"
+      },
+      "dateReception": {
+        "bsonType": "date"
+      }
+    }
+  }
+}
