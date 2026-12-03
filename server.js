@@ -1,7 +1,7 @@
 
 const path = require("path");
 
-const { MongoClient } = require("mongodb");
+const { MongoClient, ObjectId } = require("mongodb");
 const client = new MongoClient("mongodb://localhost:27017");
 
 const express = require("express");
@@ -88,6 +88,41 @@ async function demarrer() {
             : {};
         const liste = await dons.find(filtre).sort({ dateReception: -1 }).toArray();
         res.json(liste);
+    });
+
+    app.patch("/api/dons/:id", async (req, res) => {
+        const id = req.params.id;
+        if (!ObjectId.isValid(id)) {
+            return res.status(400).json({ erreur: "Identifiant invalide" });
+        }
+
+        const donneur = String(req.body.donneur ?? "").trim();
+        const quantite = Number(req.body.quantite);
+        if (!donneur || !Number.isInteger(quantite) || quantite < 1) {
+            return res.status(400).json({ erreur: "Donneur obligatoire et quantité entière supérieure ou égale à 1" });
+        }
+
+        const resultat = await dons.updateOne(
+            { _id: new ObjectId(id) },
+            { $set: { donneur, quantite } }
+        );
+        if (resultat.matchedCount === 0) {
+            return res.status(404).json({ erreur: "Don introuvable" });
+        }
+        res.json({ modifie: true });
+    });
+
+    app.delete("/api/dons/:id", async (req, res) => {
+        const id = req.params.id;
+        if (!ObjectId.isValid(id)) {
+            return res.status(400).json({ erreur: "Identifiant invalide" });
+        }
+
+        const resultat = await dons.deleteOne({ _id: new ObjectId(id) });
+        if (resultat.deletedCount === 0) {
+            return res.status(404).json({ erreur: "Don introuvable" });
+        }
+        res.json({ supprime: true });
     });
 
     app.listen(3000, () => {

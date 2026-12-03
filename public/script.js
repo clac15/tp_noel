@@ -85,12 +85,63 @@ async function chargerDons() {
             don.quantite,
             new Date(don.dateReception).toLocaleString("fr-FR")
         ];
+
         for (const valeur of valeurs) {
             const td = document.createElement("td");
             td.textContent = valeur;
             ligne.appendChild(td);
         }
+
+        const actions = document.createElement("td");
+
+        const boutonModifier = document.createElement("button");
+        boutonModifier.textContent = "Modifier";
+        boutonModifier.addEventListener("click", () => modifierDon(don));
+
+        const boutonSupprimer = document.createElement("button");
+        boutonSupprimer.textContent = "Supprimer";
+        boutonSupprimer.addEventListener("click", () => supprimerDon(don));
+
+        actions.append(boutonModifier, boutonSupprimer);
+        ligne.appendChild(actions);
         tbody.appendChild(ligne);
+    }
+
+    async function modifierDon(don) {
+        const donneur = prompt("Donneur :", don.donneur);
+        if (donneur === null) return;
+        const quantite = prompt("Quantité :", don.quantite);
+        if (quantite === null) return;
+
+        const reponse = await fetch("/api/dons/" + don._id, {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ donneur, quantite })
+        });
+        const resultat = await reponse.json();
+
+        if (!reponse.ok) {
+            document.getElementById("message").textContent = "Erreur : " + resultat.erreur;
+            return;
+        }
+        document.getElementById("message").textContent = "Don modifié.";
+        await chargerTableauDeBord();
+        await chargerDons();
+    }
+
+    async function supprimerDon(don) {
+        if (!confirm("Supprimer le don « " + don.produit + " » ?")) return;
+
+        const reponse = await fetch("/api/dons/" + don._id, { method: "DELETE" });
+        const resultat = await reponse.json();
+
+        if (!reponse.ok) {
+            document.getElementById("message").textContent = "Erreur : " + resultat.erreur;
+            return;
+        }
+        document.getElementById("message").textContent = "Don supprimé.";
+        await chargerTableauDeBord();
+        await chargerDons();
     }
 }
 
