@@ -1,5 +1,51 @@
 <!DOCTYPE html>
 <html lang="fr">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+            color: #222;
+        }
+        h1 { color: #b3001b; }
+        h2 {
+            color: #b3001b;
+            border-bottom: 2px solid #b3001b;
+            padding-bottom: 4px;
+            margin-top: 30px;
+        }
+        form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+        }
+        label { display: flex; flex-direction: column; font-size: 0.9em; }
+        input, select, button { padding: 6px; font-size: 1em; }
+        button {
+            background: #b3001b;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 2px;
+        }
+        button:hover { background: #8a0015; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            margin-top: 10px;
+        }
+        th, td { padding: 8px; border-bottom: 1px solid #ddd; text-align: left; }
+        th { background: #b3001b; color: white; }
+        #message { font-weight: bold; }
+    </style>
+    
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
